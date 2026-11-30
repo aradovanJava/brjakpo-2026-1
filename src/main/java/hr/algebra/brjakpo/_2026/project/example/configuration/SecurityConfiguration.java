@@ -25,6 +25,7 @@ public class SecurityConfiguration {
                                 "/concerts/new",
                                 "/concerts/update/**",
                                 "/concerts/delete/**").hasRole("ADMIN")
+                        .requestMatchers("/api/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(formLogin ->
