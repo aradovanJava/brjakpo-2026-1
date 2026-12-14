@@ -6,9 +6,12 @@ import hr.algebra.brjakpo._2026.project.example.repository.RefreshTokenRepositor
 import hr.algebra.brjakpo._2026.project.example.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.UUID;
 
 @Service
@@ -17,14 +20,17 @@ public class RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
     private final UserRepository userRepository;
+    //private final UserDetailsService userDetailsService;
 
     @Value("${jwt.refresh.expiration}")
     private long refreshTokenExpiration;
 
-    public RefreshToken createRefreshToken(String email) {
+    public RefreshToken createRefreshToken(String username) {
 
-        User user = userRepository.findByEmail(email)
+        User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
+        //UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
         // delete old refresh token if exists
         refreshTokenRepository.deleteByUser(user);

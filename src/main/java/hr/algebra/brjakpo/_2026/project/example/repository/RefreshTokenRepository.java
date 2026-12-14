@@ -3,6 +3,7 @@ package hr.algebra.brjakpo._2026.project.example.repository;
 import hr.algebra.brjakpo._2026.project.example.model.RefreshToken;
 import hr.algebra.brjakpo._2026.project.example.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Optional;
 

@@ -1,5 +1,8 @@
 package hr.algebra.brjakpo._2026.project.example.service;
 
+import hr.algebra.brjakpo._2026.project.example.dto.LoginRequest;
+import hr.algebra.brjakpo._2026.project.example.dto.LoginResponse;
+import hr.algebra.brjakpo._2026.project.example.model.User;
 import hr.algebra.brjakpo._2026.project.example.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -7,6 +10,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -19,6 +24,7 @@ public class AuthService {
 	private final JwtService jwtService;
 	private final RefreshTokenService refreshTokenService;
 
+	/*
 	public RegisterResponse register(RegisterRequest request) {
 
 		if (userRepository.existsByEmail(request.getEmail())) {
@@ -36,13 +42,14 @@ public class AuthService {
 		return new RegisterResponse("User registered successfully");
 	}
 
+	 */
+
 	public LoginResponse login(LoginRequest request) {
-
 		Authentication authentication = authenticationManager
-				.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+				.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
 
-		String accessToken = jwtService.generateAccessToken(request.getEmail());
-		String refreshToken = refreshTokenService.createRefreshToken(request.getEmail()).getToken();
+		String accessToken = jwtService.generateAccessToken(request.getUsername());
+		String refreshToken = refreshTokenService.createRefreshToken(request.getUsername()).getToken();
 
 		return new LoginResponse(accessToken, refreshToken);
 	}
